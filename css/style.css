@@ -46,15 +46,7 @@
 
 **********************************************/
 
-@import url(https://fonts.googleapis.com/css?family=Poppins:400,300,600,500,700);
-@import url(https://fonts.googleapis.com/css?family=Sacramento);
-
-@import url('font-awesome.css');
-@import url('flaticon.css');
-@import url('animate.css');
-@import url('owl.css');
-@import url('jquery.fancybox.css');
-@import url('jquery.mCustomScrollbar.min.css');
+/* Fonts and icon/plugin stylesheets are now linked from each page head (was serial @import). */
 
 /*** 
 
