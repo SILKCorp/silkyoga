@@ -1,12 +1,12 @@
 # CLAUDE.md — silkyoga
 
-_Last verified: 2026-12-06._
+_Last verified: 2026-12-09._
 
 silkyoga is the Silk Yoga marketing website (silkyoga.org): static HTML, CSS and JS, no build step. The product is Silk Yoga; the owning unit is reserve (Commander cmd-reserve), since the repo names no other.
 
-**Branches.** `master` (the default) holds only README.md and LICENSE, with no CI. The site lives on `gh-pages` (GitHub Pages, CNAME silkyoga.org, CI in `.gitlab-ci.yml`). `demo` holds the same site and deploys to GitLab Pages through `FocusApiary/ci-templates` (`pipelines/static-site.yml`).
+**Branches.** `master` (the default) holds README.md, LICENSE, this file and its gate: CI job `check:claude-md` runs `scripts/check-claude-md.sh` on every MR to `master`, so the merge train has a pipeline. The site lives on `gh-pages` (GitHub Pages, CNAME silkyoga.org, CI in `.gitlab-ci.yml`). `demo` holds the same site and deploys to GitLab Pages through `FocusApiary/ci-templates` (`pipelines/static-site.yml`).
 
-**Build, test, ship.** There is nothing to build. The only gate is `check:local-refs` on `gh-pages`: it runs `scripts/check-new-missing-refs.sh` and fails on any new broken local reference. Test a change by opening the HTML files in a browser. CI builds; never build locally. Ship by MR to the branch the work targets, then merge.
+**Build, test, ship.** There is nothing to build. The site gate is `check:local-refs` on `gh-pages`: it runs `scripts/check-new-missing-refs.sh` and fails on any new broken local reference. Test a change by opening the HTML files in a browser. CI builds; never build locally. Ship by MR to the branch the work targets, then merge.
 
 **Layout and traps.**
 - Pages are `*.html` at the root; styles in `css/`, scripts in `js/`, images in `images/` or `css/assets/`. Keep the `CNAME` file.

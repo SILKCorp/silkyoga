@@ -1,0 +1,12 @@
+# master holds only repo docs (README, LICENSE, CLAUDE.md); the site lives on
+# gh-pages with its own pipeline. This gate keeps CLAUDE.md honest and gives the
+# merge train a pipeline for MRs to master (SILKCorp/silkyoga#1).
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+check:claude-md:
+  image: node:26.7.0-trixie
+  script:
+    - bash scripts/check-claude-md.sh CLAUDE.md
