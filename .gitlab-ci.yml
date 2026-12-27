@@ -7,6 +7,6 @@ workflow:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
 check:claude-md:
-  image: node:26.7.0-trixie
+  image: node:26.15.1-trixie
   script:
     - bash scripts/check-claude-md.sh CLAUDE.md
